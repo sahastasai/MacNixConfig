@@ -1,6 +1,8 @@
-{ lib, pkgs, ... }:
+{ lib, osConfig, pkgs, ... }:
 let
   tools = import ./session-tools.nix { inherit pkgs; };
+  usePearOS = osConfig.macNix.pearOS.enable;
+  pear = import ../packages/pearos.nix { inherit pkgs; };
   launcher = glyph: label: command: {
     format = glyph;
     tooltip-format = label;
@@ -73,7 +75,11 @@ in
         ];
         "custom/apps" = launcher "󰀻" "Applications" (lib.getExe tools.applications);
         "custom/files" = launcher "󰉋" "Files" "/run/current-system/sw/bin/thunar";
-        "custom/browser" = launcher "󰈹" "Firefox" "/run/current-system/sw/bin/firefox";
+        "custom/browser" =
+          if usePearOS then
+            launcher "󰖟" "Pafari" (lib.getExe pear.pafari)
+          else
+            launcher "󰈹" "Firefox" "/run/current-system/sw/bin/firefox";
         "custom/terminal" = launcher "󰆍" "Terminal" (lib.getExe pkgs.alacritty);
         "custom/settings" = launcher "󰒓" "System Settings" (lib.getExe tools.settings);
         "wlr/taskbar" = {

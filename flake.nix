@@ -17,6 +17,7 @@
   outputs =
     { self, nixpkgs, home-manager, plasma-manager, ... }:
     let
+      systems = [ "x86_64-linux" "aarch64-linux" ];
       slots = [ "first" "second" ];
       machinePath = slot: ./machines + "/${slot}";
       configuredSlots = builtins.filter (
@@ -24,6 +25,17 @@
       ) slots;
     in
     {
+      packages = nixpkgs.lib.genAttrs systems (
+        system:
+        let
+          pear = import ./packages/pearos.nix { pkgs = nixpkgs.legacyPackages.${system}; };
+        in
+        {
+          inherit (pear) pafari;
+          pearos-inter = pear.font;
+        }
+      );
+
       nixosModules.default = {
         imports = [
           home-manager.nixosModules.home-manager

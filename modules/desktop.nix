@@ -1,6 +1,7 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 let
   cfg = config.macNix;
+  pear = import ../packages/pearos.nix { inherit pkgs; };
   useHyprland = cfg.session == "hyprland";
 in
 {
@@ -15,6 +16,8 @@ in
       default = "hyprland";
       description = "Desktop session to configure for the MacNix user.";
     };
+
+    pearOS.enable = lib.mkEnableOption "upstream pearOS fonts and the Pafari browser";
 
     plasmaModule = lib.mkOption {
       type = lib.types.deferredModule;
@@ -50,6 +53,11 @@ in
       pulse.enable = lib.mkDefault true;
     };
 
+    fonts = lib.mkIf cfg.pearOS.enable {
+      packages = [ pear.font ];
+      fontconfig.defaultFonts.sansSerif = lib.mkBefore [ "Inter Variable" ];
+    };
+
     programs.firefox.enable = lib.mkDefault true;
 
     home-manager = {
@@ -62,6 +70,7 @@ in
             [ ./hyprland.nix ]
           else
             [ cfg.plasmaModule ./plasma.nix ];
+        home.packages = lib.mkIf cfg.pearOS.enable [ pear.pafari ];
         home.stateVersion = lib.mkDefault config.system.stateVersion;
       };
     };

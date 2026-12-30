@@ -34,6 +34,12 @@ The script copies that computer's generated NixOS configuration, builds a new ge
 
 Separate clones can both use the default slot. If you keep two machine profiles in one checkout, use `sh install.sh second` for the second slot. Each machine keeps the hostname, bootloader, disk settings, and `system.stateVersion` from its NixOS configuration.
 
+## PearOS components on NixOS
+
+Set `macNix.pearOS.enable = true;` inside your local `machines/first/profile.nix` (or the second slot's profile) and run `sh install.sh` again. This installs the upstream [Pafari browser](https://github.com/pearOS-archlinux/pafari) and [PearOS Inter font](https://github.com/pearOS-archlinux/pearos-font) from pinned sources. Pafari appears in the Hyprland dock, and Inter Variable becomes the preferred sans-serif font.
+
+You can also build the two components separately with `nix build .#pafari .#pearos-inter`. This profile uses the MacNix Hyprland session and NixOS boot and package management. PearOS's KWin effects and Arch-based installer belong to its own desktop and installation stack.
+
 ## Update or customize
 
 Run `git pull`, then `sh install.sh` again. The script reuses the files in `machines/first/` or `machines/second/`, so you can edit them locally. Git ignores these directories. Back them up separately if you want to preserve your machine settings.
