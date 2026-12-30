@@ -64,12 +64,14 @@ in
         height = 57;
         margin-bottom = 10;
         modules-center = [
+          "custom/apps"
           "custom/files"
           "custom/browser"
           "custom/terminal"
           "custom/settings"
           "wlr/taskbar"
         ];
+        "custom/apps" = launcher "󰀻" "Applications" (lib.getExe tools.applications);
         "custom/files" = launcher "󰉋" "Files" "/run/current-system/sw/bin/thunar";
         "custom/browser" = launcher "󰈹" "Firefox" "/run/current-system/sw/bin/firefox";
         "custom/terminal" = launcher "󰆍" "Terminal" (lib.getExe pkgs.alacritty);

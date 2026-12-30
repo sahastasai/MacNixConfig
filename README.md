@@ -6,12 +6,13 @@ MacNixConfig is a NixOS 26.11 desktop built on Hyprland. It brings familiar Mac 
 
 | If you use… | In MacNixConfig |
 | --- | --- |
-| Dock | Launch Files, Firefox, Terminal, and System Settings from the bottom dock. Running windows appear alongside them. |
+| Dock | Open the app grid, Files, Firefox, Terminal, and System Settings from the translucent dock. Running windows appear alongside them. |
 | Spotlight | **Super+Space** searches installed apps. |
+| App grid | **Super+A** opens a visual browser of installed apps with search and category filters. |
 | App and window switching | **Super+Tab** or **Super+W** opens a searchable list of windows. **Super+Q** closes the focused window. |
 | Spaces | Swipe horizontally with three fingers, click the workspace numbers, or press **Super+1–9**. Add **Shift** to move the focused window to a workspace. |
 | Finder | **Super+E** opens Thunar for folders, drives, and network locations. |
-| System Settings | **Super+Comma** opens Displays, Network, Bluetooth, Sound, and Appearance. Network opens NetworkManager when the system uses it. Display changes apply to the current session. |
+| System Settings | **Super+Comma** opens the settings hub with a sidebar for Displays, Network, Bluetooth, Sound, Appearance, and shortcut help. Network opens NetworkManager when the system uses it. Display changes apply to the current session. |
 | Screenshot selection | **Super+Shift+4** copies a selected area to the clipboard. |
 | Lock, sleep, and power | **Super+Ctrl+Q** locks the screen. The top-right session menu offers suspend, log out, restart, and shut down. The idle lock starts after 10 minutes. |
 

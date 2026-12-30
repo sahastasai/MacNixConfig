@@ -42,6 +42,7 @@ local function launch(keys, command)
 end
 
 launch("SUPER + SPACE", "fuzzel")
+launch("SUPER + A", "macnix-apps")
 launch("SUPER + W", "macnix-windows")
 launch("SUPER + TAB", "macnix-windows")
 launch("SUPER + COMMA", "macnix-settings")

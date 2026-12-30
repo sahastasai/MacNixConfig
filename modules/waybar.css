@@ -47,12 +47,13 @@ window#waybar.macnix-status {
 window#waybar.macnix-dock .modules-center {
   margin: 3px 5px;
   padding: 3px 8px;
-  background: rgba(22, 38, 51, 0.94);
+  background: rgba(22, 38, 51, 0.80);
   border: 1px solid rgba(157, 193, 198, 0.65);
-  border-radius: 15px;
+  border-radius: 20px;
   box-shadow: 0 3px 7px rgba(9, 18, 26, 0.45);
 }
 
+window#waybar.macnix-dock #custom-apps,
 window#waybar.macnix-dock #custom-files,
 window#waybar.macnix-dock #custom-browser,
 window#waybar.macnix-dock #custom-terminal,
@@ -60,6 +61,25 @@ window#waybar.macnix-dock #custom-settings {
   padding: 0 11px;
   font-size: 23px;
   color: #a2ead8;
+}
+
+window#waybar.macnix-dock #custom-apps {
+  color: #f1d2a4;
+}
+
+window#waybar.macnix-dock #custom-apps:hover,
+window#waybar.macnix-dock #custom-files:hover,
+window#waybar.macnix-dock #custom-browser:hover,
+window#waybar.macnix-dock #custom-terminal:hover,
+window#waybar.macnix-dock #custom-settings:hover {
+  background: #355660;
+  border-radius: 11px;
+}
+
+#taskbar {
+  margin-left: 5px;
+  padding-left: 5px;
+  border-left: 1px solid rgba(157, 193, 198, 0.35);
 }
 
 #taskbar button {

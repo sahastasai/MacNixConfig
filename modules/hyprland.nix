@@ -21,6 +21,7 @@ in
     papers
     nerd-fonts.symbols-only
     tools.settings
+    tools.applications
     tools.windows
     tools.screenshot
     tools.session

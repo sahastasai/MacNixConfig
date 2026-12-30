@@ -1,42 +1,37 @@
 { pkgs }:
 {
-  settings = pkgs.writeShellApplication {
-    name = "macnix-settings";
-    runtimeInputs = with pkgs; [
-      zenity
-      networkmanagerapplet
-      blueman
-      pavucontrol
-      wdisplays
-      nwg-look
-      systemd
-    ];
-    text = ''
-      selection=$(zenity --list --title="System Settings" --width=610 --height=390 \
-        --column=ID --hide-column=1 --print-column=1 --column=Category --column=Controls \
-        display "Displays" "Arrange screens and change resolution or scale" \
-        network "Network" "Edit Wi-Fi, Ethernet, and VPN connections" \
-        bluetooth "Bluetooth" "Pair and manage connected devices" \
-        sound "Sound" "Choose audio devices and adjust app volume" \
-        appearance "Appearance" "Choose GTK themes, icons, and fonts") || exit 0
+  settings =
+    let
+      python = pkgs.python3.withPackages (packages: [ packages.pygobject3 ]);
+      controls = with pkgs; [ networkmanagerapplet blueman pavucontrol wdisplays nwg-look systemd ];
+    in
+    pkgs.stdenvNoCC.mkDerivation {
+      pname = "macnix-settings";
+      version = "1.0";
+      dontUnpack = true;
+      nativeBuildInputs = with pkgs; [ gobject-introspection wrapGAppsHook4 ];
+      buildInputs = with pkgs; [ gtk4 libadwaita ];
+      installPhase = ''
+        runHook preInstall
+        install -Dm755 ${./settings.py} "$out/bin/macnix-settings"
+        substituteInPlace "$out/bin/macnix-settings" \
+          --replace-fail '#!/usr/bin/env python3' '#!${python}/bin/python3'
+        runHook postInstall
+      '';
+      preFixup = ''
+        gappsWrapperArgs+=(--prefix PATH : ${pkgs.lib.makeBinPath controls})
+      '';
+      meta.mainProgram = "macnix-settings";
+    };
 
-      case "$selection" in
-        display) exec wdisplays ;;
-        network)
-          if systemctl is-active --quiet NetworkManager.service; then
-            exec nm-connection-editor
-          fi
-          exec zenity --info --title="Network" --text="This system manages networking through its NixOS configuration."
-          ;;
-        bluetooth)
-          if systemctl is-active --quiet bluetooth.service; then
-            exec blueman-manager
-          fi
-          exec zenity --info --title="Bluetooth" --text="Bluetooth is unavailable on this system."
-          ;;
-        sound) exec pavucontrol ;;
-        appearance) exec nwg-look ;;
-      esac
+  applications = pkgs.writeShellApplication {
+    name = "macnix-apps";
+    runtimeInputs = [ pkgs.nwg-drawer ];
+    text = ''
+      exec nwg-drawer -ovl -nofs -c 6 -is 48 -spacing 20 -term alacritty -i Adwaita \
+        -mt 76 -mb 88 -ml 48 -mr 48 -s ${./drawer.css} \
+        -pblock "hyprlock" -pbsleep "macnix-session" -pbexit "macnix-session" \
+        -pbreboot "macnix-session" -pbpoweroff "macnix-session"
     '';
   };
 
