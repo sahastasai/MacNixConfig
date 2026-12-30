@@ -50,4 +50,4 @@ fi
 
 printf 'Building MacNixConfig for the next boot using %s.\n' "$machine_dir"
 sudo nixos-rebuild boot --flake "path:$repo_dir#$slot"
-printf '%s\n' 'MacNixConfig is ready. Reboot and select Plasma at the login screen if asked.'
+printf '%s\n' 'MacNixConfig is ready. Reboot when ready. Select Hyprland at the login screen, or Plasma if you configured it.'

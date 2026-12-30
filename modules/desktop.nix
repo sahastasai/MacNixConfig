@@ -17,7 +17,9 @@ in
       description = "Desktop session to configure for the MacNix user.";
     };
 
-    pearOS.enable = lib.mkEnableOption "upstream pearOS fonts and the Pafari browser";
+    pearOS.enable = lib.mkEnableOption "upstream pearOS fonts and the Pafari browser" // {
+      default = true;
+    };
 
     plasmaModule = lib.mkOption {
       type = lib.types.deferredModule;
