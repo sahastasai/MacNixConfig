@@ -1,0 +1,73 @@
+* {
+  font-family: sans-serif, "Symbols Nerd Font Mono";
+  font-size: 13px;
+  min-height: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: #e5edf4;
+}
+
+window#waybar.macnix-status {
+  background: rgba(18, 32, 44, 0.90);
+  border-bottom: 1px solid rgba(143, 181, 192, 0.28);
+}
+
+#clock, #battery, #network, #pulseaudio, #tray, #window, #custom-search, #custom-settings, #custom-session {
+  padding: 0 9px;
+}
+
+#custom-search, #custom-settings, #custom-session {
+  color: #99dfcf;
+}
+
+#workspaces button, #taskbar button {
+  border: 0;
+  box-shadow: none;
+  padding: 0 8px;
+  color: #bed2de;
+  background: transparent;
+}
+
+#workspaces button.active, #taskbar button.active {
+  background: #355660;
+  color: #edfffa;
+  border-radius: 8px;
+}
+
+#workspaces button:hover, #taskbar button:hover {
+  background: #3c606d;
+}
+
+#battery.warning {
+  color: #ebc99a;
+}
+
+window#waybar.macnix-dock .modules-center {
+  margin: 3px 5px;
+  padding: 3px 8px;
+  background: rgba(22, 38, 51, 0.94);
+  border: 1px solid rgba(157, 193, 198, 0.65);
+  border-radius: 15px;
+  box-shadow: 0 3px 7px rgba(9, 18, 26, 0.45);
+}
+
+window#waybar.macnix-dock #custom-files,
+window#waybar.macnix-dock #custom-browser,
+window#waybar.macnix-dock #custom-terminal,
+window#waybar.macnix-dock #custom-settings {
+  padding: 0 11px;
+  font-size: 23px;
+  color: #a2ead8;
+}
+
+#taskbar button {
+  min-width: 30px;
+}
+
+tooltip {
+  background: #162633;
+  border: 1px solid #597d88;
+  border-radius: 8px;
+}

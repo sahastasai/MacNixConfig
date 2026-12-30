@@ -1,5 +1,5 @@
 {
-  description = "A KDE Plasma desktop with a dock and global menu, built on NixOS";
+  description = "A Hyprland desktop with a floating dock and keyboard-driven workflows, built on NixOS";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";

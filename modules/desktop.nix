@@ -1,12 +1,19 @@
 { config, lib, ... }:
 let
   cfg = config.macNix;
+  useHyprland = cfg.session == "hyprland";
 in
 {
   options.macNix = {
     user = lib.mkOption {
       type = lib.types.str;
       description = "An existing normal user account that receives the desktop layout.";
+    };
+
+    session = lib.mkOption {
+      type = lib.types.enum [ "hyprland" "plasma" ];
+      default = "hyprland";
+      description = "Desktop session to configure for the MacNix user.";
     };
 
     plasmaModule = lib.mkOption {
@@ -24,7 +31,15 @@ in
       }
     ];
 
-    services.desktopManager.plasma6.enable = true;
+    programs.hyprland.enable = lib.mkIf useHyprland true;
+    security.pam.services.hyprlock = lib.mkIf useHyprland { };
+    hardware.bluetooth.enable = lib.mkIf useHyprland (lib.mkDefault true);
+    services.blueman.enable = lib.mkIf useHyprland (lib.mkDefault config.hardware.bluetooth.enable);
+    services.gvfs.enable = lib.mkIf useHyprland (lib.mkDefault true);
+    services.udisks2.enable = lib.mkIf useHyprland (lib.mkDefault true);
+    programs.thunar.enable = lib.mkIf useHyprland true;
+    services.upower.enable = lib.mkIf useHyprland (lib.mkDefault true);
+    services.desktopManager.plasma6.enable = lib.mkIf (!useHyprland) true;
     services.displayManager.sddm.enable = lib.mkDefault (!config.services.displayManager.gdm.enable);
     services.displayManager.sddm.wayland.enable = lib.mkDefault true;
 
@@ -42,10 +57,11 @@ in
       useUserPackages = lib.mkDefault true;
 
       users.${cfg.user} = {
-        imports = [
-          cfg.plasmaModule
-          ./plasma.nix
-        ];
+        imports =
+          if useHyprland then
+            [ ./hyprland.nix ]
+          else
+            [ cfg.plasmaModule ./plasma.nix ];
         home.stateVersion = lib.mkDefault config.system.stateVersion;
       };
     };
